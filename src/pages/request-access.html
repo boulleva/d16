@@ -1,0 +1,43 @@
+<f7-page name="request-access">
+  <f7-navbar title="Request Access" back-link="Back"></f7-navbar>
+  <f7-block>
+    <f7-button fill @click="requestGeolocation">Minta Akses Lokasi</f7-button>
+    <f7-button fill @click="requestNotification"
+      >Minta Izin Notifikasi</f7-button
+    >
+  </f7-block>
+
+  <script>
+    export default () => {
+      const requestGeolocation = () => {
+        if (!navigator.geolocation) {
+          app.dialog.alert("Geolocation tidak didukung.");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            app.dialog.alert(
+              `Lokasi: ${position.coords.latitude}, ${position.coords.longitude}`
+            );
+          },
+          (error) => {
+            app.dialog.alert(`Gagal: ${error.message}`);
+          }
+        );
+      };
+
+      const requestNotification = async () => {
+        const permission = await Notification.requestPermission();
+        if (permission === "granted") {
+          new Notification("Notifikasi Diaktifkan", {
+            body: "Terima kasih telah mengizinkan notifikasi.",
+          });
+        } else {
+          app.dialog.alert("Izin notifikasi ditolak.");
+        }
+      };
+
+      return $render;
+    };
+  </script>
+</f7-page>

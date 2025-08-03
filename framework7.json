@@ -1,0 +1,19 @@
+{
+  "cwd": "D:\\tugas kuliah\\Semester 6\\Maxy\\d16",
+  "type": [
+    "pwa",
+    "web"
+  ],
+  "name": "push-notif",
+  "framework": "core",
+  "template": "single-view",
+  "bundler": "vite",
+  "cssPreProcessor": false,
+  "theming": {
+    "customColor": false,
+    "color": "#007aff",
+    "darkMode": false,
+    "iconFonts": true
+  },
+  "customBuild": false
+}

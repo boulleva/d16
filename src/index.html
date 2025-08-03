@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>F7 Core - Request Access</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/framework7/framework7-bundle.min.css"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div class="view view-main view-init" data-url="/"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/framework7/framework7-bundle.min.js"></script>
+    <script>
+      const app = new Framework7({
+        root: "#app",
+        name: "Request Access",
+        theme: "auto",
+        routes: [
+          {
+            path: "/",
+            content: `
+              <f7-page>
+                <f7-navbar title="Beranda"></f7-navbar>
+                <f7-list strong inset>
+                  <f7-list-item link="/request-access/" title="Request Access" />
+                  <f7-list-item link="/push-notification/" title="Push Notification" />
+                </f7-list>
+              </f7-page>
+            `,
+          },
+          {
+            path: "/request-access/",
+            content: `
+              <f7-page>
+                <f7-navbar title="Request Access" back-link="Kembali"></f7-navbar>
+                <f7-block>
+                  <f7-button fill onclick="requestGeolocation()">Minta Akses Lokasi</f7-button><br/><br/>
+                  <f7-button fill onclick="requestNotification()">Minta Izin Notifikasi</f7-button>
+                </f7-block>
+              </f7-page>
+            `,
+          },
+          {
+            path: "/push-notification/",
+            content: `
+              <f7-page>
+                <f7-navbar title="Push Notification" back-link="Kembali"></f7-navbar>
+                <f7-block>
+                  <f7-button fill onclick="sendNotification()">Kirim Notifikasi</f7-button>
+                </f7-block>
+              </f7-page>
+            `,
+          },
+        ],
+      });
+
+      function requestGeolocation() {
+        if (!navigator.geolocation) {
+          app.dialog.alert("Geolocation tidak didukung.");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            app.dialog.alert(
+              "Lokasi: " +
+                position.coords.latitude +
+                ", " +
+                position.coords.longitude
+            );
+          },
+          (error) => {
+            app.dialog.alert("Gagal: " + error.message);
+          }
+        );
+      }
+
+      function requestNotification() {
+        Notification.requestPermission().then((permission) => {
+          if (permission === "granted") {
+            new Notification("Notifikasi Diaktifkan", {
+              body: "Terima kasih telah mengizinkan notifikasi.",
+            });
+          } else {
+            app.dialog.alert("Izin notifikasi ditolak.");
+          }
+        });
+      }
+
+      function sendNotification() {
+        if (Notification.permission !== "granted") {
+          app.dialog.alert("Izin notifikasi belum diberikan.");
+          return;
+        }
+        new Notification("Notifikasi Lokal", {
+          body: "Ini adalah simulasi notifikasi.",
+        });
+      }
+    </script>
+  </body>
+</html>

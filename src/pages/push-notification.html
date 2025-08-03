@@ -1,0 +1,21 @@
+<f7-page name="push-notification">
+  <f7-navbar title="Push Notification" back-link="Back"></f7-navbar>
+  <f7-block>
+    <f7-button fill @click="sendNotification">Kirim Notifikasi</f7-button>
+  </f7-block>
+
+  <script>
+    export default () => {
+      const sendNotification = () => {
+        if (Notification.permission !== "granted") {
+          app.dialog.alert("Izin notifikasi belum diberikan.");
+          return;
+        }
+        new Notification("Pesan Masuk", {
+          body: "Ini notifikasi lokal dari browser.",
+        });
+      };
+      return $render;
+    };
+  </script>
+</f7-page>
